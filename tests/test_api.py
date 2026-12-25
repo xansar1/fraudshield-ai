@@ -1,6 +1,6 @@
 import math
 from fastapi.testclient import TestClient
-from app.main import app, MODEL_PATH
+from fraudshield.main import app, MODEL_PATH
 
 client = TestClient(app)
 
@@ -95,3 +95,16 @@ def test_display_copy_does_not_claim_production_fraud_accuracy():
     assert '99<span>%</span>' not in html
     assert 'WHAT THE TEST ACTUALLY SHOWS' in html
     assert 'SIGNALS INCREASING MODEL SCORE' in html
+
+
+def test_entrypoint_loads_the_way_a_host_loads_it():
+    """Load app.py by path under the name "app", in a fresh Python."""
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    code = ("import importlib.util, sys; s = importlib.util.spec_from_file_location('app', 'app.py'); "
+            "m = importlib.util.module_from_spec(s); sys.modules['app'] = m; s.loader.exec_module(m); print(m.app.title)")
+    result = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).resolve().parents[1],
+                            env={"PYTHONPATH": "."}, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr

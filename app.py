@@ -1,2 +1,5 @@
-"""Vercel FastAPI entrypoint: same application used by the local/Docker demo."""
-from app.main import app
+"""Vercel entrypoint. The package must not be called "app": hosts load this file as "app",
+and Python would then look for the package inside this file."""
+from fraudshield.main import app
+
+__all__ = ["app"]
