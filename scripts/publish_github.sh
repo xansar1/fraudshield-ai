@@ -25,7 +25,7 @@ else
 fi
 git add .gitignore .vercelignore .python-version README.md PORTFOLIO_CARD.md Dockerfile \
   render.yaml vercel.json requirements.txt requirements-dev.txt \
-  app.py app/ ml/ models/ data/synthetic_transactions.csv scripts/ \
+  app.py fraudshield/ ml/ models/ data/synthetic_transactions.csv scripts/ \
   tests/ run.command .github/
 if ! git diff --cached --quiet; then
   git commit -m "Ship FraudShield AI V2: explainable synthetic fraud-risk demo"

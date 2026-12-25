@@ -19,7 +19,7 @@ MODEL_PATH = ROOT / "models/fraud_model.joblib"
 DATA_PATH = ROOT / "data/synthetic_transactions.csv"
 app = FastAPI(title="FraudShield AI | ML Risk Analytics", version="1.0.0",
               description="Demonstration only. Uses exclusively fictional transaction data.")
-app.mount("/static", StaticFiles(directory=ROOT / "app/static"), name="static")
+app.mount("/static", StaticFiles(directory=ROOT / "fraudshield/static"), name="static")
 
 
 class TransactionInput(BaseModel):
@@ -77,7 +77,7 @@ def row_payload(row) -> dict:
 
 @app.get("/", include_in_schema=False)
 def home():
-    return FileResponse(ROOT / "app/static/index.html")
+    return FileResponse(ROOT / "fraudshield/static/index.html")
 
 
 @app.get("/api/health")

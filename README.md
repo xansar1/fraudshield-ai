@@ -24,7 +24,7 @@ On Windows (PowerShell):
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m uvicorn app.main:app --reload
+python -m uvicorn fraudshield.main:app --reload
 ```
 
 ## Four interactive experiences
@@ -96,10 +96,10 @@ python -m pytest -q
 ## Project tree
 
 ```text
-app/main.py                   FastAPI API + typed schema + inference
-app/static/index.html         Accessible UI layout + native SVG icons
-app/static/styles.css         Responsive dark design system
-app/static/app.js             API-connected charts, filters, Risk Lab
+fraudshield/main.py               FastAPI API + typed schema + inference
+fraudshield/static/index.html         Accessible UI layout + native SVG icons
+fraudshield/static/styles.css         Responsive dark design system
+fraudshield/static/app.js             API-connected charts, filters, Risk Lab
 ml/features.py                Shared model feature contract
 ml/generate_data.py           Simulated-only payments data generator
 ml/train.py                   ML training, selection, validation, reports
