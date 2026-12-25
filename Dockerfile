@@ -3,7 +3,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /srv/app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
-COPY app ./app
+COPY fraudshield ./fraudshield
 COPY ml ./ml
 COPY models ./models
 COPY data ./data
